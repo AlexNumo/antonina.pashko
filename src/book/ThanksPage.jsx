@@ -9,7 +9,7 @@ export default function ThanksPage() {
         <h1>Книга вже прямує до вас</h1>
         <TuningLine className="tuning" />
         <p>
-          Щойно WayForPay підтвердить оплату, ми надішлемо «Камертон хаосу» у форматі PDF на email,
+          Щойно WayForPay підтвердить оплату, ми надішлемо «Камертон хаосу» у форматах EPUB і PDF на email,
           який ви вказали під час оплати. Зазвичай це кілька хвилин.
         </p>
         <p>
