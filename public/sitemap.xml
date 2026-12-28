@@ -7,6 +7,13 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <!-- Сторінка книги -->
+  <url>
+    <loc>https://www.tonypashko.com/book</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- Політика конфіденційності -->
   <url>
     <loc>https://tonypashko.com/privacy.html</loc>

@@ -14,6 +14,26 @@
   border-bottom: 1px solid rgba(212, 163, 115, 0.08);
 }
 
+/* Та сама шапка в кольорах книги */
+.book {
+  --gold: #dcbf8a;
+  --gold-light: #f0d9ac;
+  --gold-gradient: linear-gradient(135deg, #f0d9ac 0%, #dcbf8a 60%, #c9a76c 100%);
+  --text-main: #dfe4f2;
+  background: rgba(8, 15, 36, 0.82);
+  border-bottom-color: rgba(220, 191, 138, 0.14);
+}
+
+.book .navCta {
+  border-radius: 4px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: pre;
+  box-shadow: none;
+}
+
 .navLogo {
   display: flex;
   align-items: center;
@@ -93,7 +113,8 @@
   transition: color 0.2s ease;
 }
 
-.navLinks a:not(.navCta):hover {
+.navLinks a:not(.navCta):hover,
+.navLinks a[aria-current] {
   color: var(--gold-light);
 }
 
@@ -131,8 +152,26 @@
     top: 0;
   }
 
-  .navLinks li:not(:last-child) {
+  .wideOnly {
     display: none;
+  }
+
+  .navLogo {
+    gap: 0.6rem;
+  }
+
+  .navLinks {
+    gap: 1rem;
+  }
+
+  .navCta,
+  .book .navCta {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .book .navCta {
+    font-size: 0.95rem;
   }
 
   .logoMonogram {
@@ -140,7 +179,16 @@
     height: 38px;
   }
 
+  /* Ім'я у два рядки, щоб поруч помістилося посилання */
   .logoText {
-    font-size: 1.1rem;
+    width: min-content;
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+}
+
+@media (max-width: 345px) {
+  .logoText {
+    display: none;
   }
 }

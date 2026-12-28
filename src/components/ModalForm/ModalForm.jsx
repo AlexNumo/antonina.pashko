@@ -139,7 +139,7 @@ export default function ModalForm({ isOpen, onClose, style }) {
         ) : (
           <form className={styles.form} onSubmit={handleFormSubmit}>
             <div className={styles.formHeader}>
-              <h3>Зворотній зв'язок</h3>
+              <h3>Зворотний зв'язок</h3>
               <p>Задай своє питання спікеру</p>
             </div>
 

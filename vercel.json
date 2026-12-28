@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/book", "destination": "/book/index.html" },
+    { "source": "/book/thanks", "destination": "/book/thanks.html" },
+    { "source": "/book/failed", "destination": "/book/failed.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

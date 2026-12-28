@@ -466,20 +466,20 @@
 /* Новий бейдж подарунка після списку послуг */
 .giftBadgeAfterFeatures {
   display: flex;
-  alignItems: center;
+  align-items: center;
   gap: 12px;
   margin: 16px 0 24px 0;
   padding: 12px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px dashed rgba(255, 255, 255, 0.15);
-  borderRadius: 8px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .giftBadgeAfterFeatures:hover {
   background: rgba(255, 255, 255, 0.08);
-  borderColor: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .giftIconContainer {

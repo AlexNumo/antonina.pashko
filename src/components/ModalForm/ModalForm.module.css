@@ -24,6 +24,10 @@
 .modal {
   width: 100%;
   max-width: 520px;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: #161413;
   border: 1px solid var(--line);
   border-radius: 32px;

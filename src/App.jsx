@@ -6,6 +6,7 @@ import Transformation from './components/Transformation/Transformation';
 import Includes from './components/Includes/Includes';
 import TransformationMap from './components/TransformationMap/TransformationMap';
 import About from './components/About/About';
+import BookTeaser from './components/BookTeaser/BookTeaser';
 import Testimonials from './components/Testimonials/Testimonials';
 import Packages from './components/Packages/Packages';
 import CTA from './components/CTA/CTA';
@@ -81,6 +82,7 @@ function App() {
       <Includes />
       <TransformationMap />
       <About />
+      <BookTeaser />
       <Testimonials />
       <Packages onOpenFeedback={openFeedbackModal} />
       <CTA />

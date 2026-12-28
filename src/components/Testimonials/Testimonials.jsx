@@ -1,38 +1,44 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useAnimation } from 'framer-motion';
+import { motion, AnimatePresence, useAnimationFrame, useMotionValue } from 'framer-motion';
 import styles from './Testimonials.module.css';
 import { REVIEWS } from '../../config/courseReviews';
+
+// Час одного повного кола каруселі
+const LOOP_DURATION_MS = 45000;
 
 export default function Testimonials() {
   const duplicatedReviews = [...REVIEWS, ...REVIEWS];
   const [activeReview, setActiveReview] = useState(null);
   const [activeIndex, setActiveIndex] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const containerRef = useRef(null);
   const trackRef = useRef(null);
-  const controls = useAnimation();
+  const loopWidthRef = useRef(0);
+  const x = useMotionValue(0);
 
-  const startScrolling = async () => {
-    if (!trackRef.current) return;
-
-    const trackWidth = trackRef.current.scrollWidth;
-    const halfWidth = trackWidth / 2;
-
-    await controls.start({
-      x: -halfWidth,
-      transition: {
-        duration: 45,
-        ease: 'linear',
-        repeat: Infinity,
-        repeatType: 'loop',
-      },
-    });
-  };
-
+  // Довжина кола = відстань між карткою та її копією (разом із проміжками)
   useEffect(() => {
-    startScrolling();
-  }, [controls]);
+    const measure = () => {
+      const cards = trackRef.current?.children;
+      if (!cards?.length) return;
+      loopWidthRef.current = cards[REVIEWS.length].offsetLeft - cards[0].offsetLeft;
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+
+  // Рух продовжується з поточного місця, тому пауза не спричиняє стрибків
+  useAnimationFrame((_, delta) => {
+    const loopWidth = loopWidthRef.current;
+    if (!loopWidth || isHovered || isDragging || activeReview || x.isAnimating()) return;
+
+    const next = x.get() - (loopWidth / LOOP_DURATION_MS) * delta;
+    x.set(next <= -loopWidth ? next + loopWidth : next);
+  });
 
   useEffect(() => {
     if (activeReview !== null) {
@@ -63,24 +69,20 @@ export default function Testimonials() {
         <motion.div 
           ref={trackRef}
           className={styles.marqueeTrack}
-          animate={controls} 
+          style={{ x }}
           drag="x"
           dragConstraints={containerRef}
           dragElastic={0.05}
           dragMomentum={false}
           
-          onDragStart={() => {
-            setIsDragging(true);
-            controls.stop();
-          }}
+          onDragStart={() => setIsDragging(true)}
           
           onDragEnd={() => {
             setTimeout(() => setIsDragging(false), 50);
-            startScrolling();
           }}
 
-          onHoverStart={() => !isDragging && controls.stop()}
-          onHoverEnd={() => !isDragging && startScrolling()}
+          onHoverStart={() => setIsHovered(true)}
+          onHoverEnd={() => setIsHovered(false)}
         >
           {duplicatedReviews.map((review, index) => {
             const uniqueId = `review-${review.name}-${index}`;

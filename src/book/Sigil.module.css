@@ -1,0 +1,42 @@
+.sigil {
+  overflow: visible;
+  color: #dcbf8a;
+  pointer-events: none;
+}
+
+.sigil path {
+  stroke-dasharray: 1;
+  animation: draw 6s ease-out both;
+}
+
+.outer {
+  animation: spin 140s linear infinite;
+}
+
+.inner {
+  animation: spin 90s linear infinite reverse;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sigil path,
+  .outer,
+  .inner {
+    animation: none;
+  }
+}

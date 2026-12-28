@@ -13,6 +13,7 @@ export default function Footer() {
         </div>
 
         <div className={styles.legal}>
+          <a href="/book">Роман «Камертон хаосу»</a>
           <a href="/privacy.html" target="_blank" rel="noreferrer">
             Політика конфіденційності
           </a>
