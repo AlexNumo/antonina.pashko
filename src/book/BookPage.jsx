@@ -117,7 +117,7 @@ export default function BookPage() {
               </figcaption>
             </figure>
             <figure data-reveal>
-              <img src={teo} width="700" height="700" loading="lazy" alt="Тео Монте, темноволосий чоловік у чорному светрі" />
+              <img src={teo} width="800" height="800" loading="lazy" alt="Тео Монте, зеленоокий темноволосий чоловік у чорній сорочці" />
               <figcaption>
                 <h3>Тео Монте</h3>
                 <p>Прораховує все на кілька ходів уперед. Поруч із ним серце б’ється частіше. Питання лише, від чого.</p>

@@ -7,7 +7,7 @@ import mark from './images/mark.webp';
 export const BOOK = {
   paymentUrl: 'https://secure.wayforpay.com/button/be385d8f50adc',
   // Ціну треба міняти в трьох місцях: тут, у кнопці WayForPay і в BOOK_PRICE_UAH на сервері
-  price: '800 грн',
+  price: '360 грн',
   language: 'російська',
 };
 
