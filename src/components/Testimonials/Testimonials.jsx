@@ -61,7 +61,7 @@ export default function Testimonials() {
       <div className={styles.container}>
         <div className={styles.header}>
           <span className="section-label">Відгуки</span>
-          <h2>Вони пройшли свою точку переходу</h2>
+          <h2>Що кажуть про роботу з Антоніною</h2>
         </div>
       </div>
 

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { track } from '../utils/track';
 import posterTall from './images/trailer-tall.webp';
 import posterWide from './images/trailer-wide.webp';
 
@@ -15,6 +16,7 @@ export default function Trailer() {
 
   const play = () => {
     setStarted(true);
+    track('trailer_play');
     videoRef.current.play();
     videoRef.current.focus();
   };

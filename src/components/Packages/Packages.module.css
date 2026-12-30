@@ -627,3 +627,11 @@
     opacity: 1;
   }
 }
+
+.phoneHint {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-align: center;
+}

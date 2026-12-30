@@ -166,3 +166,34 @@
     padding: 1.2rem;
   }
 }
+
+@media (max-width: 640px) {
+  .about {
+    padding-block: 3.5rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .statBox {
+    padding: 1rem 0.4rem;
+  }
+
+  .stats strong {
+    font-size: 1.7rem;
+  }
+
+  .stats span {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .premiumList {
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+  }
+}

@@ -35,7 +35,7 @@ export default function Includes() {
         </div>
 
         <div className={styles.note}>
-          <strong>15-30 хвилин на день.</strong>
+          <strong>25–35 хвилин на день.</strong>
           <p>Проходиш у своєму темпі. Старт одразу після оплати. Доступ залишається <span>НАЗАВЖДИ</span>.</p>
         </div>
       </div>

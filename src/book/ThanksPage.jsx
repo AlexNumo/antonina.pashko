@@ -1,7 +1,11 @@
+import { useEffect } from 'react';
+import { track } from '../utils/track';
 import TuningLine from './TuningLine';
 import shustryk from './images/shustryk.webp';
 
 export default function ThanksPage() {
+  useEffect(() => track('payment_return', { product: 'book' }), []);
+
   return (
     <main className="thanks wrap">
       <img src={shustryk} width="900" height="900" alt="Рудий кіт Шустрик на підвіконні" />

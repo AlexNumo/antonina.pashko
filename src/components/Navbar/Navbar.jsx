@@ -5,6 +5,7 @@ const MENUS = {
     links: [
       { href: '/#program', label: 'Програма', wideOnly: true },
       { href: '/#about', label: 'Спікер', wideOnly: true },
+      { href: '/#faq', label: 'Питання', wideOnly: true },
       { href: '/book', label: 'Книга' },
     ],
     cta: { href: '/#packages', label: 'Записатися' },

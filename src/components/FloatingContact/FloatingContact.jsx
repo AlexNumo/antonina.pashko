@@ -1,13 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './FloatingContact.module.css';
 
 export default function FloatingContact({ onOpenFeedback }) {
   const [isOpen, setIsOpen] = useState(false);
 
+  const [past, setPast] = useState(false);
+
+  // На першому екрані кнопка закривала б «Обрати формат»
+  useEffect(() => {
+    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.5);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${past ? '' : styles.away}`} inert={!past}>
       {/* Маленькі кнопки, які вилітають вгору при відкритті */}
       <div className={`${styles.popups} ${isOpen ? styles.popupsOpen : ''}`}>
         

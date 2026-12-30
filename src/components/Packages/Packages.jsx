@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import styles from './Packages.module.css';
 // import DiscountBadge from './DiscountBadge/DiscountBadge';
 import { COURSE_CONFIG } from '../../config/courseConfig';
+import { track } from '../../utils/track';
 import BackgroundBTN from '../../assets/videos/background_btn_optimized.mp4';
 import BackgroundCard from '../../assets/videos/Background_Card_optimized.mp4';
 
@@ -53,8 +54,14 @@ export default function Packages() {
   ];
 
   // Динамічний виклик віджета або безпечний редирект, якщо скрипт заблоковано
-  const handlePayment = (e, paymentUrl) => {
+  const handlePayment = (e, paymentUrl, pkg) => {
     e.preventDefault();
+    const value = parseFloat(pkg.price);
+    track('begin_checkout', {
+      currency: 'EUR',
+      value,
+      items: [{ item_id: `course_${pkg.id}`, item_name: pkg.name, price: value }],
+    });
     
     if (typeof window.Wayforpay !== 'undefined') {
       try {
@@ -184,7 +191,7 @@ export default function Packages() {
                     <span className={styles.btnDisabled}>Місць немає</span>
                   ) : (
                     <button 
-                      onClick={(e) => handlePayment(e, paymentUrl)}
+                      onClick={(e) => handlePayment(e, paymentUrl, pkg)}
                       className={`
                         ${pkg.featured ? 'btn-light' : 'btn-primary'} 
                         ${hasVideo ? styles.videoBtn : styles.standardBtn}
@@ -212,6 +219,11 @@ export default function Packages() {
                         Оплатити
                       </span>
                     </button>
+                  )}
+                  {!isSoldOut && (
+                    <small className={styles.phoneHint}>
+                      Під час оплати вкажи номер, до якого прив’язаний твій Telegram: за ним відкриється доступ.
+                    </small>
                   )}
                 </div>
               </article>

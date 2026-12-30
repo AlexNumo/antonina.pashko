@@ -6,12 +6,12 @@ export default function CTA() {
       <span className="section-label">Перший крок</span>
       <h2>Ти вже знаєш, що хочеш по-іншому</h2>
       <p>
-        7+1 днів. 15-30 хвилин на день. Без надриву і без обіцянки, що все зміниться
+        7+1 днів. 25–35 хвилин на день. Без надриву і без обіцянки, що все зміниться
         за тиждень. З першим чесним кроком до себе справжньої.
       </p>
       <div className={styles.actions}>
-        <a href="https://instagram.com/tonypashko" className="btn-primary">Написати в Instagram</a>
-        <a href="#packages" className="btn-secondary">Повернутись до пакетів</a>
+        <a href="#packages" className="btn-primary">Обрати формат</a>
+        <a href="https://instagram.com/tonypashko" target="_blank" rel="noreferrer" className="btn-secondary">Запитати в Instagram</a>
       </div>
     </section>
   );

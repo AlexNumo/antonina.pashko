@@ -157,3 +157,35 @@
     justify-content: flex-start;
   }
 }
+
+@media (max-width: 640px) {
+  .map {
+    padding-block: 3.5rem;
+  }
+
+  .header {
+    margin-bottom: 2rem;
+  }
+
+  .track {
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 1.35rem;
+    border-width: 1px;
+  }
+
+  .cardContent {
+    gap: 0.9rem;
+  }
+
+  .transitionDivider {
+    display: none;
+  }
+
+  .labelMuted,
+  .labelGold {
+    margin-bottom: 0.35rem;
+  }
+}

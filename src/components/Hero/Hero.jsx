@@ -20,7 +20,7 @@ export default function Hero() {
 
         <div className={styles.facts} aria-label="Ключові параметри курсу">
           <span>7+1 днів</span>
-          <span>15-30 хв/день</span>
+          <span>25–35 хв на день</span>
           <span>доступ назавжди</span>
         </div>
 

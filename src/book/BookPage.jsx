@@ -8,6 +8,7 @@ import LazyReader from './reader/LazyReader';
 import { loadReader } from './reader/loadReader';
 import Sigil from './Sigil';
 import Sparks from './Sparks';
+import { track } from '../utils/track';
 import Trailer from './Trailer';
 import TunedTitle from './TunedTitle';
 import TuningLine from './TuningLine';
@@ -22,6 +23,8 @@ import teo from './images/teo.webp';
 
 // Віджет WayForPay, а якщо його заблоковано — сторінка оплати в новій вкладці
 function openPayment() {
+  const value = parseFloat(BOOK.price);
+  track('begin_checkout', { currency: 'UAH', value, items: [{ item_id: 'book', item_name: 'Камертон хаосу', price: value }] });
   try {
     new window.Wayforpay().invoice(BOOK.paymentUrl);
   } catch {

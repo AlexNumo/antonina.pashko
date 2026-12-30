@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { track } from '../../utils/track';
 import { BOOK } from '../bookConfig';
 import Sigil from '../Sigil';
 import Sparks from '../Sparks';
@@ -297,6 +298,14 @@ export default function BookReader({ origin, buyHref, onClose }) {
     const timer = setTimeout(() => goToRef.current(1), calm() ? 0 : 750);
     return () => clearTimeout(timer);
   }, [fontsReady]);
+
+  useEffect(() => track('book_reader_open'), []);
+
+  // Чи дочитують уривок до кінця
+  const finished = position > 0 && position === lastPosition;
+  useEffect(() => {
+    if (finished) track('book_reader_finish');
+  }, [finished]);
 
   // Кнопка «Назад» на телефоні закриває книгу, а не сторінку
   useEffect(() => {

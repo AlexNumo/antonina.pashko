@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { track } from '../../utils/track';
 import styles from './ModalForm.module.css';
 
 export default function ModalForm({ isOpen, onClose, style }) {
@@ -103,6 +104,7 @@ export default function ModalForm({ isOpen, onClose, style }) {
 
       if (response.ok) {
         setSent(true);
+        track('generate_lead');
         setLoading(false);
         setTimeout(() => { 
           onClose();

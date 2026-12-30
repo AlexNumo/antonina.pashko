@@ -9,6 +9,7 @@ import About from './components/About/About';
 import BookTeaser from './components/BookTeaser/BookTeaser';
 import Testimonials from './components/Testimonials/Testimonials';
 import Packages from './components/Packages/Packages';
+import Faq from './components/Faq/Faq';
 import CTA from './components/CTA/CTA';
 import Footer from './components/Footer/Footer';
 import FloatingContact from './components/FloatingContact/FloatingContact';
@@ -85,6 +86,7 @@ function App() {
       <BookTeaser />
       <Testimonials />
       <Packages onOpenFeedback={openFeedbackModal} />
+      <Faq onOpenFeedback={openFeedbackModal} />
       <CTA />
       <Footer />
       {currentPath !== '/success' && currentPath !== '/failure' && (

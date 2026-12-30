@@ -134,3 +134,31 @@
     padding: 2rem;
   }
 }
+
+@media (max-width: 640px) {
+  .journey {
+    padding-block: 3.5rem;
+  }
+
+  .timeline {
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .day {
+    padding: 1.35rem;
+  }
+
+  .day h3 {
+    margin-top: 0.7rem;
+  }
+
+  .day p {
+    margin-top: 0.5rem;
+  }
+
+  /* Склад дня вже названо у вступі до програми */
+  .meta {
+    display: none;
+  }
+}

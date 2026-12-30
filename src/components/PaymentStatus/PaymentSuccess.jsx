@@ -1,6 +1,10 @@
+import { useEffect } from 'react';
+import { track } from '../../utils/track';
 import styles from './PaymentStatus.module.css';
 
 export default function PaymentSuccess() {
+  useEffect(() => track('payment_return', { product: 'course' }), []);
+
   const BOT_URL = "https://t.me/tochka_perehodu_bot?start=paid";
 
   return (
