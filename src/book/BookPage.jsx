@@ -105,7 +105,7 @@ export default function BookPage() {
           </div>
         </section>
 
-        <Film onRead={read} />
+        <Film onRead={read} buyButton={<BuyButton />} />
 
         <section className="cast wrap">
           <h2>Кого ви зустрінете</h2>

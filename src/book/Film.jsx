@@ -2,8 +2,8 @@ import { useRef, useState } from 'react';
 import { track } from '../utils/track';
 import poster from './images/promo-poster.webp';
 
-/** Буктрейлер: запускається лише натисканням, наприкінці пропонує читати далі. */
-export default function Film({ onRead }) {
+/** Буктрейлер: запускається лише натисканням, наприкінці пропонує купити книгу або читати далі. */
+export default function Film({ onRead, buyButton }) {
   const videoRef = useRef(null);
   const [state, setState] = useState('idle');
 
@@ -15,12 +15,19 @@ export default function Film({ onRead }) {
     videoRef.current.focus();
   };
 
+  const finish = () => {
+    // На весь екран кнопок після відео не було б видно
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (videoRef.current.webkitDisplayingFullscreen) videoRef.current.webkitExitFullscreen();
+    setState('ended');
+  };
+
   return (
     <section className="film wrap">
       <div className="film-screen">
         <video ref={videoRef} src="/book/promo.mp4" poster={poster} width="720" height="1280"
           controls={state === 'playing'} playsInline preload="none" tabIndex="-1" aria-label="Буктрейлер"
-          onEnded={() => setState('ended')} />
+          onEnded={finish} />
         {state === 'idle' && (
           <button type="button" className="film-play" onClick={play} aria-label="Дивитися буктрейлер">
             <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z" /></svg>
@@ -28,7 +35,8 @@ export default function Film({ onRead }) {
         )}
         {state === 'ended' && (
           <div className="film-after">
-            <button type="button" className="buy" onClick={onRead}>Читати 3 розділи</button>
+            {buyButton}
+            <button type="button" className="quiet-link" onClick={onRead}>Читати 3 розділи</button>
             <button type="button" className="quiet-link" onClick={play}>Дивитися ще раз</button>
           </div>
         )}

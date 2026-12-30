@@ -378,13 +378,17 @@ figcaption p,
 
 .film-after {
   position: absolute;
-  inset: 0;
+  inset: 66% 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.25rem;
-  background: rgb(8 15 36 / 0.85);
+  gap: 0.35rem;
+  background: #091028;
+}
+
+.film-after .buy {
+  margin-bottom: 0.4rem;
 }
 
 .prose .signature {
