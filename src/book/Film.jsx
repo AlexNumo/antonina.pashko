@@ -1,0 +1,47 @@
+import { useRef, useState } from 'react';
+import { track } from '../utils/track';
+import poster from './images/promo-poster.webp';
+
+/** Буктрейлер: запускається лише натисканням, наприкінці пропонує читати далі. */
+export default function Film({ onRead }) {
+  const videoRef = useRef(null);
+  const [state, setState] = useState('idle');
+
+  const play = () => {
+    setState('playing');
+    track('trailer_play');
+    videoRef.current.currentTime = 0;
+    videoRef.current.play();
+    videoRef.current.focus();
+  };
+
+  return (
+    <section className="film wrap">
+      <div className="film-screen">
+        <video ref={videoRef} src="/book/promo.mp4" poster={poster} width="720" height="1280"
+          controls={state === 'playing'} playsInline preload="none" tabIndex="-1" aria-label="Буктрейлер"
+          onEnded={() => setState('ended')} />
+        {state === 'idle' && (
+          <button type="button" className="film-play" onClick={play} aria-label="Дивитися буктрейлер">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z" /></svg>
+          </button>
+        )}
+        {state === 'ended' && (
+          <div className="film-after">
+            <button type="button" className="buy" onClick={onRead}>Читати 3 розділи</button>
+            <button type="button" className="quiet-link" onClick={play}>Дивитися ще раз</button>
+          </div>
+        )}
+      </div>
+      <div className="prose">
+        <h2>«Нікому не кажи, звідки в тебе перстень»</h2>
+        <p>
+          Так починається історія Мії. Далі на неї чекають рудий кіт, який сам її обрав,
+          і чоловік, який приходить лише уві сні.
+        </p>
+        <p>Відео російською, зі звуком.</p>
+        <p><button type="button" className="quiet-link" onClick={onRead}>Читати 3 розділи</button></p>
+      </div>
+    </section>
+  );
+}

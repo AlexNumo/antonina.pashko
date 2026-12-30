@@ -9,7 +9,7 @@ import { loadReader } from './reader/loadReader';
 import Sigil from './Sigil';
 import Sparks from './Sparks';
 import { track } from '../utils/track';
-import Trailer from './Trailer';
+import Film from './Film';
 import TunedTitle from './TunedTitle';
 import TuningLine from './TuningLine';
 import useReveal from './useReveal';
@@ -105,9 +105,7 @@ export default function BookPage() {
           </div>
         </section>
 
-        <section className="film wrap" aria-label="Буктрейлер">
-          <Trailer />
-        </section>
+        <Film onRead={read} />
 
         <section className="cast wrap">
           <h2>Кого ви зустрінете</h2>

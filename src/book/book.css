@@ -333,46 +333,58 @@ figcaption p,
 }
 
 .film {
+  display: grid;
+  grid-template-columns: minmax(240px, 360px) 1fr;
+  gap: clamp(2.5rem, 8vw, 7rem);
+  align-items: center;
   padding-bottom: clamp(4rem, 10vw, 8rem);
 }
 
-.trailer {
+.film-screen {
   position: relative;
-  box-shadow: 0 30px 80px rgb(0 0 0 / 0.5), 0 0 90px rgb(220 191 138 / 0.12);
 }
 
-.trailer video {
+.film-screen video {
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
   background: #03060f;
 }
 
-.trailer button {
+.film-play {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: end center;
   width: 100%;
-  padding: 0;
+  padding: 0 0 2rem;
   border: 0;
   background: none;
   color: var(--night);
   cursor: pointer;
 }
 
-.trailer svg {
+.film-play svg {
   box-sizing: content-box;
-  padding: 1.5rem;
+  padding: 1.1rem;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 10px 40px rgb(0 0 0 / 0.55);
-  transition: background-color 0.2s, transform 0.3s;
+  transition: background-color 0.2s;
 }
 
-.trailer button:hover svg {
+.film-play:hover svg {
   background: #f0d9ac;
-  transform: scale(1.07);
+}
+
+.film-after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: rgb(8 15 36 / 0.85);
 }
 
 .prose .signature {
@@ -786,6 +798,7 @@ figcaption p,
     height: 40px;
   }
 
+  .film,
   .story,
   .behind {
     grid-template-columns: 1fr;
@@ -796,19 +809,9 @@ figcaption p,
     margin-inline: auto;
   }
 
+  .film-screen,
   .author-photo {
     max-width: 340px;
-  }
-}
-
-@media (max-width: 640px) {
-  .trailer video {
-    aspect-ratio: 9 / 16;
-  }
-
-  /* Кнопка над написом у кадрі */
-  .trailer button {
-    padding-bottom: 50%;
   }
 }
 
