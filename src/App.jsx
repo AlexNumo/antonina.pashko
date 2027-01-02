@@ -21,6 +21,9 @@ import PaymentFailure from './components/PaymentStatus/PaymentFailure';
 
 import './index.css';
 import './App.css';
+import { isReturnPage, t } from './utils/lang';
+
+if (isReturnPage) document.title = t(document.title, 'Точка перехода - Антонина Пашко');
 
 function App() {
   const [modalOpen, setModalOpen] = useState(false);

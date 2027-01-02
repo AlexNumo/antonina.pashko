@@ -1,32 +1,35 @@
+import { isReturnPage, local, t } from '../../utils/lang';
+import LanguageMenu from './LanguageMenu';
 import styles from './Navbar.module.css';
 
 const MENUS = {
   course: {
     links: [
-      { href: '/#program', label: 'Програма', wideOnly: true },
-      { href: '/#about', label: 'Спікер', wideOnly: true },
-      { href: '/#faq', label: 'Питання', wideOnly: true },
-      { href: '/book', label: 'Книга' },
+      { href: local('/#program'), label: t('Програма', 'Программа'), wideOnly: true },
+      { href: local('/#about'), label: t('Спікер', 'Спикер'), wideOnly: true },
+      { href: local('/#faq'), label: t('Питання', 'Вопросы'), wideOnly: true },
+      { href: local('/book'), label: 'Книга' },
     ],
-    cta: { href: '/#packages', label: 'Записатися' },
+    cta: { href: local('/#packages'), label: t('Записатися', 'Записаться') },
   },
   book: {
     links: [
-      { href: '/', label: 'Практикум' },
-      { href: '/book', label: 'Книга', wideOnly: true, current: true },
+      { href: local('/'), label: 'Практикум' },
+      { href: local('/book'), label: 'Книга', wideOnly: true, current: true },
     ],
-    cta: { href: '#buy', label: 'Купити', wideLabel: ' книгу' },
+    cta: { href: '#buy', label: t('Купити', 'Купить'), wideLabel: ' книгу' },
   },
 };
 
 export default function Navbar({ page = 'course' }) {
   const { links, cta } = MENUS[page];
+  const name = t('Антоніна Пашко', 'Антонина Пашко');
 
   return (
-    <nav className={`${styles.siteNav} ${styles[page]}`} aria-label="Головна навігація">
-      <a href="/#" className={styles.navLogo} aria-label="Антоніна Пашко — на головну">
+    <nav className={`${styles.siteNav} ${styles[page]}`} aria-label={t('Головна навігація', 'Главная навигация')}>
+      <a href={local('/#')} className={styles.navLogo} aria-label={`${name} — ${t('на головну', 'на главную')}`}>
         <div className={styles.logoMonogram} aria-hidden="true"></div>
-        <span className={styles.logoText}>Антоніна Пашко</span>
+        <span className={styles.logoText}>{name}</span>
       </a>
 
       <ul className={styles.navLinks}>
@@ -35,6 +38,12 @@ export default function Navbar({ page = 'course' }) {
             <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>
           </li>
         ))}
+        {/* Після оплати мову не перемикаємо: адреса тих сторінок одна для обох */}
+        {!isReturnPage && (
+          <li>
+            <LanguageMenu />
+          </li>
+        )}
         <li>
           <a href={cta.href} className={styles.navCta}>
             {cta.label}

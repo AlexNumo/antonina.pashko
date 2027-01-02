@@ -13,6 +13,13 @@
   color: #fff5ea;
 }
 
+/* Мова курсу, лише в російській версії */
+.language {
+  margin-top: 1.2rem;
+  color: var(--gold-light);
+  font-size: 1.1rem;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

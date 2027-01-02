@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import styles from './FloatingContact.module.css';
+import { t } from '../../utils/lang';
 
 export default function FloatingContact({ onOpenFeedback }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,7 +24,7 @@ export default function FloatingContact({ onOpenFeedback }) {
         
         {/* Кнопка 1: Telegram Бот */}
         <div className={styles.btnContainer}>
-          <span className={styles.tooltip}>Telegram Бот</span>
+          <span className={styles.tooltip}>{t('Telegram Бот', 'Telegram-бот')}</span>
           <a 
             href="https://t.me/tochka_perehodu_bot"
             target="_blank" 
@@ -38,7 +39,7 @@ export default function FloatingContact({ onOpenFeedback }) {
 
         {/* Кнопка 2: Instagram */}
         <div className={styles.btnContainer}>
-          <span className={styles.tooltip}>Instagram спікера</span>
+          <span className={styles.tooltip}>{t('Instagram спікера', 'Instagram спикера')}</span>
           <a 
             href="https://instagram.com/tonypashko"
             target="_blank" 
@@ -55,7 +56,7 @@ export default function FloatingContact({ onOpenFeedback }) {
 
         {/* Кнопка 3: Модалка з запитанням */}
         <div className={styles.btnContainer}>
-          <span className={styles.tooltip}>Задати питання</span>
+          <span className={styles.tooltip}>{t('Задати питання', 'Задать вопрос')}</span>
           <button 
             onClick={() => {
               onOpenFeedback('Запитання щодо курсу');
@@ -72,11 +73,11 @@ export default function FloatingContact({ onOpenFeedback }) {
 
       {/* Головна кнопка-тригер */}
       <div className={styles.btnContainer}>
-        {!isOpen && <span className={styles.tooltip}>Зв'язок / Питання</span>}
+        {!isOpen && <span className={styles.tooltip}>{t("Зв'язок / Питання", 'Связь / Вопросы')}</span>}
         <button 
           className={`${styles.mainBtn} ${isOpen ? styles.mainBtnActive : ''}`} 
           onClick={toggleMenu}
-          aria-label="Зв'язатися з нами"
+          aria-label={t("Зв'язатися з нами", 'Связаться с нами')}
         >
           <span className={`${styles.iconContainer} ${isOpen ? styles.iconContainerOpen : ''}`}>
             {isOpen ? (

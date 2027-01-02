@@ -493,6 +493,15 @@ figcaption p,
   padding-bottom: clamp(4rem, 9vw, 7rem);
 }
 
+/* Найповніший відгук, на всю ширину */
+.reviews > .review-main {
+  display: block;
+}
+
+.reviews .review-main blockquote {
+  max-width: 62ch;
+}
+
 .reviews > figure {
   display: grid;
   grid-template-columns: 1fr 1.4fr;

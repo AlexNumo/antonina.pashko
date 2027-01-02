@@ -1,0 +1,109 @@
+.root {
+  position: relative;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover,
+.button[aria-expanded='true'] {
+  color: var(--gold-light);
+}
+
+.globe {
+  width: 20px;
+  height: 20px;
+}
+
+.chevron {
+  width: 11px;
+  height: 11px;
+  transition: transform 0.2s ease;
+}
+
+.button[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 176px;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  border: 1px solid rgba(212, 163, 115, 0.28);
+  border-radius: 10px;
+  background: var(--menu-bg, #1a1816);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  color: #f3ece4;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.menu a[aria-current] {
+  color: var(--gold-light);
+}
+
+/* Прапор і літери однакового розміру */
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 18px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.menu a[aria-current]::after {
+  content: '';
+  width: 5px;
+  height: 10px;
+  margin: -3px 3px 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 480px) {
+  .button {
+    gap: 0.25rem;
+    font-size: 0.85rem;
+  }
+
+  .globe {
+    display: none;
+  }
+}

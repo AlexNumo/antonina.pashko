@@ -3,6 +3,9 @@
     { "source": "/book", "destination": "/book/index.html" },
     { "source": "/book/thanks", "destination": "/book/thanks.html" },
     { "source": "/book/failed", "destination": "/book/failed.html" },
+    { "source": "/ru/book", "destination": "/ru/book/index.html" },
+    { "source": "/ru", "destination": "/ru/index.html" },
+    { "source": "/ru/(.*)", "destination": "/ru/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { t } from '../../utils/lang';
 
 const BLOCKED_KEYS = new Set(['c', 'x', 'a', 's', 'p', 'u']);
 
@@ -22,7 +23,10 @@ export default function useCopyGuard() {
     const onKeyUp = (event) => {
       if (event.key !== 'PrintScreen') return;
       veil();
-      navigator.clipboard?.writeText('Камертон хаосу, Антонія Вейра: https://www.tonypashko.com/book').catch(() => {});
+      navigator.clipboard?.writeText(t(
+        'Камертон хаосу, Антонія Вейра: https://www.tonypashko.com/book',
+        'Камертон хаоса, Антония Вейра: https://www.tonypashko.com/ru/book',
+      )).catch(() => {});
     };
     const onVisibility = () => document.hidden && veil();
 

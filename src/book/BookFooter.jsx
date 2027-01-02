@@ -1,5 +1,6 @@
 import Sigil from './Sigil';
 import TuningLine from './TuningLine';
+import { local, t } from '../utils/lang';
 
 export default function BookFooter({ onRead }) {
   return (
@@ -8,23 +9,26 @@ export default function BookFooter({ onRead }) {
       <div className="wrap footer-inner">
         <Sigil className="footer-sigil" />
         <div className="footer-brand">
-          <p className="footer-title">Камертон хаосу</p>
-          <p>Антоніна Пашко, псевдонім Антонія Вейра</p>
+          <p className="footer-title">{t('Камертон хаосу', 'Камертон хаоса')}</p>
+          <p>{t('Антоніна Пашко, псевдонім Антонія Вейра', 'Антонина Пашко, псевдоним Антония Вейра')}</p>
         </div>
-        <nav aria-label="Книга і практикум">
-          <button type="button" onClick={onRead}>Читати 3 розділи</button>
-          <a href="#buy">Купити книгу</a>
-          <a href="/">Практикум «Точка переходу»</a>
+        <nav aria-label={t('Книга і практикум', 'Книга и практикум')}>
+          <button type="button" onClick={onRead}>{t('Читати 3 розділи', 'Читать 3 главы')}</button>
+          <a href="#buy">{t('Купити книгу', 'Купить книгу')}</a>
+          <a href={local('/')}>{t('Практикум «Точка переходу»', 'Практикум «Точка перехода»')}</a>
         </nav>
-        <nav aria-label="Зв’язок">
+        <nav aria-label={t('Зв’язок', 'Связь')}>
           <a href="https://instagram.com/tonypashko" target="_blank" rel="noreferrer">@tonypashko</a>
           <a href="mailto:book@tonypashko.com">book@tonypashko.com</a>
         </nav>
-        <nav aria-label="Документи">
-          <a href="/terms.html">Публічна оферта</a>
-          <a href="/privacy.html">Політика конфіденційності</a>
+        <nav aria-label={t('Документи', 'Документы')}>
+          <a href="/terms.html">{t('Публічна оферта', 'Публичная оферта (на украинском)')}</a>
+          <a href="/privacy.html">{t('Політика конфіденційності', 'Политика конфиденциальности (на украинском)')}</a>
         </nav>
-        <p className="footer-rights">© 2026 Антоніна Пашко. Усі права захищено</p>
+        <p className="footer-rights">{t(
+          '© 2026 Антоніна Пашко. Усі права захищено',
+          '© 2026 Антонина Пашко. Все права защищены',
+        )}</p>
       </div>
     </footer>
   );

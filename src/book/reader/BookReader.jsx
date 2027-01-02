@@ -8,15 +8,16 @@ import cover from '../images/cover-front.webp';
 import chapters from './chapters.json';
 import useCopyGuard from './useCopyGuard';
 import styles from './BookReader.module.css';
+import { LANG, t } from '../../utils/lang';
 
 const SCENES = import.meta.glob('./pages/*.webp', { eager: true, import: 'default' });
 const SCENE_ALT = [
-  'Кейтон передає Мії оксамитовий мішечок',
-  'Мія зіштовхнулася з незнайомцем біля кафе',
-  'Мія гладить рудого кота у холі',
-  'Мія і кіт сплять поруч',
-  'Мія і незнайомець у темряві',
-  'Мія в кріслі навпроти срібної примари',
+  t('Кейтон передає Мії оксамитовий мішечок', 'Кейтон передаёт Мие бархатный мешочек'),
+  t('Мія зіштовхнулася з незнайомцем біля кафе', 'Мия столкнулась с незнакомцем у кафе'),
+  t('Мія гладить рудого кота у холі', 'Мия гладит рыжего кота в холле'),
+  t('Мія і кіт сплять поруч', 'Мия и кот спят рядом'),
+  t('Мія і незнайомець у темряві', 'Мия и незнакомец в темноте'),
+  t('Мія в кріслі навпроти срібної примари', 'Мия в кресле напротив серебряного призрака'),
 ];
 const CHAPTERS = chapters
   .map((block, index) => ({ title: block.h, index }))
@@ -93,7 +94,7 @@ const Flow = memo(function Flow({ flowRef, layout, fontSize, order = DEFAULT_ORD
         if (block.img) {
           return (
             <img key={index} data-index={index} src={SCENES[`./pages/scene-${block.img}.webp`]} width={block.size[0]} height={block.size[1]}
-              alt={SCENE_ALT[block.img - 1]} lang="uk" decoding="sync" draggable="false" />
+              alt={SCENE_ALT[block.img - 1]} lang={LANG} decoding="sync" draggable="false" />
           );
         }
         if (typeof block === 'string') {
@@ -114,7 +115,10 @@ function Face({ face, side, layout, fontSize, order, buyHref, onBuy, hidden }) {
   if (face === 'cover') {
     return (
       <div className={className} aria-hidden={hidden}>
-        <img className={styles.coverArt} src={cover} alt="Обкладинка книги «Камертон хаосу»" draggable="false" />
+        <img className={styles.coverArt} src={cover} alt={t(
+          'Обкладинка книги «Камертон хаосу»',
+          'Обложка книги «Камертон хаоса»',
+        )} draggable="false" />
       </div>
     );
   }
@@ -122,9 +126,9 @@ function Face({ face, side, layout, fontSize, order, buyHref, onBuy, hidden }) {
     return (
       <div className={`${className} ${styles.navy}`} aria-hidden={hidden}>
         <Sigil className={styles.plate} />
-        <p className={styles.plateAuthor}>Антонія Вейра</p>
-        <p className={styles.plateTitle}>Камертон хаосу</p>
-        <p>Перші три розділи, російською</p>
+        <p className={styles.plateAuthor}>{t('Антонія Вейра', 'Антония Вейра')}</p>
+        <p className={styles.plateTitle}>{t('Камертон хаосу', 'Камертон хаоса')}</p>
+        <p>{t('Перші три розділи, російською', 'Первые три главы')}</p>
       </div>
     );
   }
@@ -137,7 +141,10 @@ function Face({ face, side, layout, fontSize, order, buyHref, onBuy, hidden }) {
           <p><em>Почему рядом с некоторыми людьми пусто?</em></p>
           <p><em>И чего хочет рыжий кот?</em></p>
         </div>
-        <a className={styles.buy} href={buyHref} onClick={onBuy} tabIndex={hidden ? -1 : undefined}>Купити книгу</a>
+        <a className={styles.buy} href={buyHref} onClick={onBuy} tabIndex={hidden ? -1 : undefined}>{t(
+          'Купити книгу',
+          'Купить книгу',
+        )}</a>
         <p>{BOOK.price}</p>
       </div>
     );
@@ -384,31 +391,34 @@ export default function BookReader({ origin, buyHref, onClose }) {
   const chapterStart = pages.blocks[CHAPTERS[chapterAt]?.index] ?? 0;
   const chapterEnd = pages.blocks[CHAPTERS[chapterAt + 1]?.index] ?? pages.count;
   const progress = textPage === undefined
-    ? 'Гортайте сторінки'
-    : `Розділ ${chapterAt + 1}, сторінка ${textPage - chapterStart + 1} з ${chapterEnd - chapterStart}`;
+    ? t('Гортайте сторінки', 'Листайте страницы')
+    : `${t('Розділ', 'Глава')} ${chapterAt + 1}, ${t('сторінка', 'страница')} ${textPage - chapterStart + 1} ${t('з', 'из')} ${chapterEnd - chapterStart}`;
   const restShift = spread ? (position === 0 ? -0.5 : position === lastPosition ? 0.5 : 0) : 0;
 
   return (
-    <dialog ref={dialogRef} className={styles.reader} aria-label="Читання книги «Камертон хаосу»" tabIndex="-1"
+    <dialog ref={dialogRef} className={styles.reader} aria-label={t(
+      'Читання книги «Камертон хаосу»',
+      'Чтение книги «Камертон хаоса»',
+    )} tabIndex="-1"
       onCancel={(event) => { event.preventDefault(); close(); }} onKeyDown={onKeyDown}>
       <Sparks className={styles.sparks} />
       <Sigil className={styles.halo} />
 
       <div className={styles.bar}>
         <label className={styles.chapter}>
-          <span className={styles.srOnly}>Розділ</span>
+          <span className={styles.srOnly}>{t('Розділ', 'Глава')}</span>
           <select value={chapterAt} lang="ru"
             onChange={(event) => goTo(positionOfPage(pages.blocks[CHAPTERS[event.target.value].index]))}>
-            {chapterAt < 0 && <option value={-1}>Зміст</option>}
+            {chapterAt < 0 && <option value={-1}>{t('Зміст', 'Содержание')}</option>}
             {CHAPTERS.map((chapter, index) => <option key={chapter.title} value={index}>{chapter.title}</option>)}
           </select>
         </label>
         <div className={styles.tools}>
-          <button type="button" aria-label="Менший текст" disabled={fontStep === 0}
+          <button type="button" aria-label={t('Менший текст', 'Уменьшить текст')} disabled={fontStep === 0}
             onClick={() => setFontStep(fontStep - 1)}>А−</button>
-          <button type="button" aria-label="Більший текст" disabled={fontStep === FONT_STEPS.length - 1}
+          <button type="button" aria-label={t('Більший текст', 'Увеличить текст')} disabled={fontStep === FONT_STEPS.length - 1}
             onClick={() => setFontStep(fontStep + 1)}>А+</button>
-          <button type="button" aria-label="Закрити книгу" onClick={close}>
+          <button type="button" aria-label={t('Закрити книгу', 'Закрыть книгу')} onClick={close}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
@@ -442,19 +452,25 @@ export default function BookReader({ origin, buyHref, onClose }) {
         </div>
         {veiled && (
           <button type="button" className={styles.veil} onClick={unveil}>
-            Текст приховано. Натисніть, щоб читати далі
+            {t('Текст приховано. Натисніть, щоб читати далі', 'Текст скрыт. Нажмите, чтобы читать дальше')}
           </button>
         )}
       </div>
 
       <div className={`${styles.bar} ${styles.bottom}`}>
-        <button type="button" onClick={() => goTo(position - 1)} disabled={position === 0} aria-label="Попередня сторінка">
+        <button type="button" onClick={() => goTo(position - 1)} disabled={position === 0} aria-label={t(
+          'Попередня сторінка',
+          'Предыдущая страница',
+        )}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
         <p aria-live="polite">
-          {atEnd ? 'Кінець уривка' : progress}
+          {atEnd ? t('Кінець уривка', 'Конец отрывка') : progress}
         </p>
-        <button type="button" onClick={() => goTo(position + 1)} disabled={position === lastPosition} aria-label="Наступна сторінка">
+        <button type="button" onClick={() => goTo(position + 1)} disabled={position === lastPosition} aria-label={t(
+          'Наступна сторінка',
+          'Следующая страница',
+        )}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg>
         </button>
       </div>

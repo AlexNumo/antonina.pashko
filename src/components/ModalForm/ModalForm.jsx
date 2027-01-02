@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { track } from '../../utils/track';
 import styles from './ModalForm.module.css';
+import { t } from '../../utils/lang';
 
 export default function ModalForm({ isOpen, onClose, style }) {
   const [sent, setSent] = useState(false);
@@ -89,7 +90,7 @@ export default function ModalForm({ isOpen, onClose, style }) {
     };
 
     if (!finalData.name || !finalData.contact) {
-      alert('Будь ласка, заповніть поля коректно.');
+      alert(t('Будь ласка, заповніть поля коректно.', 'Пожалуйста, заполни поля корректно.'));
       setLoading(false);
       return;
     }
@@ -118,7 +119,7 @@ export default function ModalForm({ isOpen, onClose, style }) {
 
     } catch (error) {
       console.error('Помилка відправки форми:', error);
-      alert('Помилка з\'єднання. Спробуйте ще раз.');
+      alert(t("Помилка з'єднання. Спробуйте ще раз.", 'Ошибка соединения. Попробуй ещё раз.'));
       setLoading(false);
     }
   };
@@ -135,22 +136,25 @@ export default function ModalForm({ isOpen, onClose, style }) {
                 <path d="M20 6L9 17L4 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <h3>Запит успішно надіслано!</h3>
-            <p>Антоніна вже отримала твої дані у Telegram і зв'яжеться з тобою найближчим часом.</p>
+            <h3>{t('Запит успішно надіслано!', 'Запрос успешно отправлен!')}</h3>
+            <p>{t(
+              "Антоніна вже отримала твої дані у Telegram і зв'яжеться з тобою найближчим часом.",
+              'Антонина уже получила твои данные в Telegram и свяжется с тобой в ближайшее время.',
+            )}</p>
           </div>
         ) : (
           <form className={styles.form} onSubmit={handleFormSubmit}>
             <div className={styles.formHeader}>
-              <h3>Зворотний зв'язок</h3>
-              <p>Задай своє питання спікеру</p>
+              <h3>{t("Зворотний зв'язок", 'Обратная связь')}</h3>
+              <p>{t('Задай своє питання спікеру', 'Задай свой вопрос спикеру')}</p>
             </div>
 
             <label className={styles.fieldLabel}>
-              Ім'я
+              {t("Ім'я", 'Имя')}
               <input 
                 ref={nameInputRef}
                 type="text" 
-                placeholder="Як до тебе звертатись" 
+                placeholder={t('Як до тебе звертатись', 'Как к тебе обращаться')} 
                 value={formValues.name} 
                 onChange={(e) => setFormValues({...formValues, name: e.target.value})} 
                 required 
@@ -160,10 +164,10 @@ export default function ModalForm({ isOpen, onClose, style }) {
             </label>
 
             <label className={styles.fieldLabel}>
-              Контакт для зв'язку
+              {t("Контакт для зв'язку", 'Контакт для связи')}
               <input 
                 type="text" 
-                placeholder="Твій Instagram нік, Telegram або email" 
+                placeholder={t('Твій Instagram нік, Telegram або email', 'Твой ник в Instagram, Telegram или email')} 
                 value={formValues.contact} 
                 onChange={(e) => setFormValues({...formValues, contact: e.target.value})} 
                 required 
@@ -173,10 +177,13 @@ export default function ModalForm({ isOpen, onClose, style }) {
             </label>
 
             <label className={styles.fieldLabel}>
-              Твоє запитання
+              {t('Твоє запитання', 'Твой вопрос')}
               <textarea 
                 rows="4" 
-                placeholder="Коротко про твій запит або життєву ситуацію..." 
+                placeholder={t(
+                  'Коротко про твій запит або життєву ситуацію...',
+                  'Коротко о твоём запросе или жизненной ситуации...',
+                )} 
                 value={formValues.message} 
                 onChange={(e) => setFormValues({...formValues, message: e.target.value})} 
                 required 
@@ -198,13 +205,22 @@ export default function ModalForm({ isOpen, onClose, style }) {
                   disabled={loading}
                 />
                 <label htmlFor="terms" className={styles.termsLabel}>
-                  Я згоден(а) з <a href="/terms.html" target="_blank" rel="noreferrer">Публічною офертою</a> та <a href="/privacy.html" target="_blank" rel="noreferrer">Політикою конфіденційності</a>
+                  {t('Я згоден(а) з ', 'Я согласен(на) с ')}<a href="/terms.html" target="_blank" rel="noreferrer">{t(
+                    'Публічною офертою',
+                    'Публичной офертой',
+                  )}</a>{t(' та ', ' и ')}<a href="/privacy.html" target="_blank" rel="noreferrer">{t(
+                    'Політикою конфіденційності',
+                    'Политикой конфиденциальности',
+                  )}</a>
                 </label>
               </div>
               
               {showTermsError && (
                 <span className={styles.errorMessage}>
-                  ⚠️ Будь ласка, ознайомтеся та підтвердьте згоду з умовами.
+                  {t(
+                    '⚠️ Будь ласка, ознайомтеся та підтвердьте згоду з умовами.',
+                    '⚠️ Пожалуйста, ознакомься с условиями и подтверди согласие.',
+                  )}
                 </span>
               )}
             </div>
@@ -214,7 +230,7 @@ export default function ModalForm({ isOpen, onClose, style }) {
               className={styles.submitBtn} 
               disabled={loading}
             >
-              {loading ? 'Надсилаю...' : 'Надіслати запитання'}
+              {loading ? t('Надсилаю...', 'Отправляю...') : t('Надіслати запитання', 'Отправить вопрос')}
             </button>
           </form>
         )}

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import cover from '../images/cover-front.webp';
 import styles from './MagicBook.module.css';
+import { t } from '../../utils/lang';
 
 const PULL = 150;
 const PULL_TO_OPEN = 45;
@@ -60,7 +61,7 @@ export default function MagicBook({ onOpen, onNear, className = '' }) {
           <span className={styles.paper} />
           <span ref={coverRef} className={styles.cover}>
             <img src={cover} width="840" height="1189" loading="lazy" draggable="false"
-              alt="Обкладинка книги «Камертон хаосу»" />
+              alt={t('Обкладинка книги «Камертон хаосу»', 'Обложка книги «Камертон хаоса»')} />
           </span>
         </span>
         <span className={styles.arrow} aria-hidden="true">
@@ -69,7 +70,7 @@ export default function MagicBook({ onOpen, onNear, className = '' }) {
           </svg>
         </span>
       </span>
-      <span className={styles.caption}>Розгорнути і читати 3 розділи</span>
+      <span className={styles.caption}>{t('Розгорнути і читати 3 розділи', 'Открыть и читать 3 главы')}</span>
     </button>
   );
 }

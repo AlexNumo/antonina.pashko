@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import styles from './Packages.module.css';
 // import DiscountBadge from './DiscountBadge/DiscountBadge';
-import { COURSE_CONFIG } from '../../config/courseConfig';
+import { COURSE_CONFIG, COURSE_LANGUAGE_NOTE } from '../../config/courseConfig';
 import { track } from '../../utils/track';
 import BackgroundBTN from '../../assets/videos/background_btn_optimized.mp4';
 import BackgroundCard from '../../assets/videos/Background_Card_optimized.mp4';
+import { t } from '../../utils/lang';
 
 export default function Packages() {
   const visiblePackages = Object.values(COURSE_CONFIG.packages).filter((pkg) => !pkg.hidden);
@@ -41,15 +42,24 @@ export default function Packages() {
   const bonuses = [
     {
       id: 'meditation',
-      text: 'Авторська медитація **«Повернення до себе»** — 15 хвилин, які повертають контакт із собою для щоденних ритуалів.'
+      text: t(
+        'Авторська медитація **«Повернення до себе»** — 15 хвилин, які повертають контакт із собою для щоденних ритуалів.',
+        'Авторская медитация **«Возвращение к себе»** — 15 минут, которые возвращают контакт с собой для ежедневных ритуалов.',
+      )
     },
     {
       id: 'force-guide',
-      text: 'PDF-гайд **«Сила без напруги»** — 7 маркерів тотального контролю та 4 практики для повернення жіночого магнетизму.'
+      text: t(
+        'PDF-гайд **«Сила без напруги»** — 7 маркерів тотального контролю та 4 практики для повернення жіночого магнетизму.',
+        'PDF-гайд **«Сила без напряжения»** — 7 маркеров тотального контроля и 4 практики для возвращения женского магнетизма.',
+      )
     },
     {
       id: 'value-guide',
-      text: 'PDF-інтенсив **«7 ознак, що ти заслуговуєш свою цінність»** — практичний розбір для виходу із пастки доведення результату.'
+      text: t(
+        'PDF-інтенсив **«7 ознак, що ти заслуговуєш свою цінність»** — практичний розбір для виходу із пастки доведення результату.',
+        'PDF-интенсив **«7 признаков, что ты заслуживаешь свою ценность»** — практический разбор для выхода из ловушки доказывания результата.',
+      )
     }
   ];
 
@@ -91,8 +101,12 @@ export default function Packages() {
     <section className={styles.packages} id="packages">
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className="section-label">Пакети участі</span>
-          <h2>Обери формат, у якому тобі буде безпечно рухатися</h2>
+          <span className="section-label">{t('Пакети участі', 'Пакеты участия')}</span>
+          <h2>{t(
+            'Обери формат, у якому тобі буде безпечно рухатися',
+            'Выбери формат, в котором тебе будет безопасно двигаться',
+          )}</h2>
+          {COURSE_LANGUAGE_NOTE && <p className={styles.language}>{COURSE_LANGUAGE_NOTE}</p>}
         </div>
 
         <div className={styles.grid}>
@@ -145,16 +159,16 @@ export default function Packages() {
                   <div className={styles.price}>
                     <strong>{pkg.price}</strong>
                     <span>{pkg.oldPrice}</span>
-                    <small>ціна першого потоку</small>
+                    <small>{t('ціна першого потоку', 'цена первого потока')}</small>
                   </div>
 
                   {hasPlacesLimit && (
                     <div className={`${styles.placesBadge} ${isSoldOut ? styles.placesOut : styles.placesLeft}`}>
                       {isSoldOut ? (
-                        'Місця закінчилися'
+                        t('Місця закінчилися', 'Места закончились')
                       ) : (
                         <>
-                          Цей потік закривається після набору групи
+                          {t('Цей потік закривається після набору групи', 'Этот поток закрывается после набора группы')}
                         </>
                       )}
                     </div>
@@ -184,11 +198,14 @@ export default function Packages() {
                         <path d="M12 22V7M12 7C12 5.5 10.5 3 8.5 3C6.5 3 6 5 6 6C6 7 8 7 12 7ZM12 7C12 5.5 13.5 3 15.5 3C17.5 3 18 5 18 6C18 7 16 7 12 7Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     </div>
-                    <span className={styles.giftBadgeText}>+ Спеціальний набір подарунків активовано</span>
+                    <span className={styles.giftBadgeText}>{t(
+                      '+ Спеціальний набір подарунків активовано',
+                      '+ Специальный набор подарков активирован',
+                    )}</span>
                   </div>
 
                   {isSoldOut ? (
-                    <span className={styles.btnDisabled}>Місць немає</span>
+                    <span className={styles.btnDisabled}>{t('Місць немає', 'Мест нет')}</span>
                   ) : (
                     <button 
                       onClick={(e) => handlePayment(e, paymentUrl, pkg)}
@@ -216,13 +233,16 @@ export default function Packages() {
                         />
                       )}
                       <span className={hasVideo ? styles.videoBtnText : styles.btnText}>
-                        Оплатити
+                        {t('Оплатити', 'Оплатить')}
                       </span>
                     </button>
                   )}
                   {!isSoldOut && (
                     <small className={styles.phoneHint}>
-                      Під час оплати вкажи номер, до якого прив’язаний твій Telegram: за ним відкриється доступ.
+                      {t(
+                        'Під час оплати вкажи номер, до якого прив’язаний твій Telegram: за ним відкриється доступ.',
+                        'Курс на украинском языке. При оплате укажи номер, к которому привязан твой Telegram: по нему откроется доступ.',
+                      )}
                     </small>
                   )}
                 </div>
@@ -232,7 +252,7 @@ export default function Packages() {
         </div>
 
         <p className={styles.note}>
-          Залишилися питання щодо тарифів? Запитай у <a href="https://instagram.com/tonypashko" target="_blank" rel="noreferrer"> @tonypashko </a>в Instagram.
+          {t('Залишилися питання щодо тарифів? Запитай у ', 'Остались вопросы о тарифах? Спроси у ')}<a href="https://instagram.com/tonypashko" target="_blank" rel="noreferrer"> @tonypashko </a>в Instagram.
         </p>
       </div>
 
@@ -248,9 +268,12 @@ export default function Packages() {
                 <path d="M20 12V22H4V12M22 7H2V12H22V7Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 <path d="M12 22V7M12 7C12 5.5 10.5 3 8.5 3C6.5 3 6 5 6 6C6 7 8 7 12 7ZM12 7C12 5.5 13.5 3 15.5 3C17.5 3 18 5 18 6C18 7 16 7 12 7Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              <h3>Твої ексклюзивні бонуси</h3>
+              <h3>{t('Твої ексклюзивні бонуси', 'Твои эксклюзивные бонусы')}</h3>
             </div>
-            <p className={styles.modalSubtitle}>Вони вже включені у вартість кожного пакету та стануть доступні відразу після старту:</p>
+            <p className={styles.modalSubtitle}>{t(
+              'Вони вже включені у вартість кожного пакету та стануть доступні відразу після старту:',
+              'Они уже включены в стоимость каждого пакета и станут доступны сразу после старта:',
+            )}</p>
             <ul className={styles.modalBonusList}>
               {bonuses.map((bonus) => (
                 <li key={bonus.id} className={styles.modalBonusItem}>

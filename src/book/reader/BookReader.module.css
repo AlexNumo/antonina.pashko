@@ -397,7 +397,6 @@
   border: 0;
   background: rgba(8, 15, 36, 0.72);
   backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
   color: var(--moon);
   font: 1.2rem/1.4 'PT Serif', Georgia, serif;
   cursor: pointer;

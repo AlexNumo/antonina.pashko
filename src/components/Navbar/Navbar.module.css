@@ -10,7 +10,6 @@
   z-index: 1000;
   background: rgba(18, 17, 16, 0.85);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(212, 163, 115, 0.08);
 }
 
@@ -20,6 +19,7 @@
   --gold-light: #f0d9ac;
   --gold-gradient: linear-gradient(135deg, #f0d9ac 0%, #dcbf8a 60%, #c9a76c 100%);
   --text-main: #dfe4f2;
+  --menu-bg: #101a38;
   background: rgba(8, 15, 36, 0.82);
   border-bottom-color: rgba(220, 191, 138, 0.14);
 }
@@ -140,6 +140,33 @@
   box-shadow: 0 6px 20px rgba(212, 163, 115, 0.4);
 }
 
+@media (max-width: 1000px) {
+  .navLinks {
+    gap: 1.1rem;
+  }
+
+  .navLogo {
+    gap: 0.6rem;
+  }
+
+  .logoText {
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+
+  .navCta {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (max-width: 860px) {
+  .wideOnly {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .siteNav {
     /* Додаємо safe-area-inset-top: якщо є шторка або виріз, падінг автоматично збільшиться */
@@ -150,10 +177,6 @@
 
     /* Гарантуємо, що навбар притиснутий жорстко до верхньої межі екрану */
     top: 0;
-  }
-
-  .wideOnly {
-    display: none;
   }
 
   .navLogo {
@@ -182,12 +205,46 @@
   /* Ім'я у два рядки, щоб поруч помістилося посилання */
   .logoText {
     width: min-content;
+    white-space: normal;
     font-size: 1rem;
     line-height: 1.15;
   }
 }
 
-@media (max-width: 345px) {
+/* Логотип, посилання, мова і кнопка в один рядок */
+@media (max-width: 480px) {
+  .navLogo {
+    gap: 0.5rem;
+  }
+
+  .logoText {
+    font-size: 0.9rem;
+  }
+
+  .navLinks {
+    gap: 0.75rem;
+  }
+
+  .navLinks a:not(.navCta) {
+    font-size: 0.85rem;
+    letter-spacing: 0;
+  }
+
+  .navCta,
+  .book .navCta {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .navCta {
+    letter-spacing: 0.02em;
+  }
+
+  .book .navCta {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 385px) {
   .logoText {
     display: none;
   }
