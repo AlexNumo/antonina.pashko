@@ -48,7 +48,6 @@ export default function Film({ onRead, buyButton }) {
           і чоловік, який приходить лише уві сні.
         </p>
         <p>Відео російською, зі звуком.</p>
-        <p><button type="button" className="quiet-link" onClick={onRead}>Читати 3 розділи</button></p>
       </div>
     </section>
   );

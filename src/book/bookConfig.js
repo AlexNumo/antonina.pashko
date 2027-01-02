@@ -3,6 +3,7 @@ import felix from './images/felix.webp';
 import leo from './images/leo.webp';
 import lika from './images/lika.webp';
 import mark from './images/mark.webp';
+import neitan from './images/neitan.webp';
 
 export const BOOK = {
   paymentUrl: 'https://secure.wayforpay.com/button/be385d8f50adc',
@@ -12,11 +13,12 @@ export const BOOK = {
 };
 
 export const TEAM = [
+  { name: 'Нейтан', image: neitan, text: 'Приходить лише уві сні. Мія — психологиня й має цьому наукове пояснення. Майже завжди.' },
   { name: 'Еві', image: evi, text: 'Стратег із гострим язиком і бездоганними стрілками за будь-яких обставин.' },
+  { name: 'Фелікс', image: felix, text: 'Координатор Мії. Про минуле мовчить, але своїх не кидає.' },
   { name: 'Лео', image: leo, text: 'Небагатослівний. Відчуває пастку раніше, ніж вона спрацює.' },
   { name: 'Ліка', image: lika, text: 'Схеми, прилади й мрія про власну лабораторію.' },
   { name: 'Марк', image: mark, text: 'Аналітик без дару. Рахує все, а надто свої шанси.' },
-  { name: 'Фелікс', image: felix, text: 'Координатор Мії. Про минуле мовчить, але своїх не кидає.' },
 ];
 
 // Розділ 1 «У тіні натовпу», з авторського українського тексту

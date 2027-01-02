@@ -99,34 +99,78 @@ a {
 /* Перший екран: як на обкладинці, картина розчиняється в нічній синяві */
 .hero {
   position: relative;
-  display: grid;
-  align-items: end;
-  min-height: min(100svh, 940px);
   overflow: hidden;
+  padding-top: 4.4rem;
 }
 
+/* Вузькі й вертикальні екрани: картина зверху, текст під нею. Назва заходить лише на нижній край картини */
 .hero-art {
-  position: absolute;
-  /* Нижче шапки, щоб вона не закривала обличчя */
-  inset: 4.9rem 0 0 auto;
-  width: 74%;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%), linear-gradient(0deg, transparent, #000 34%);
-  mask-image: linear-gradient(90deg, transparent, #000 42%), linear-gradient(0deg, transparent, #000 34%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  display: block;
+  height: clamp(280px, 40svh, 560px);
+  -webkit-mask-image: linear-gradient(0deg, transparent, #000 42%);
+  mask-image: linear-gradient(0deg, transparent, #000 42%);
 }
 
 .hero-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 42% 0;
 }
 
 .hero-text {
   position: relative;
-  padding: 8rem clamp(1.25rem, 5vw, 4rem) clamp(2.5rem, 6vh, 4.5rem);
-  max-width: 820px;
+  max-width: 44rem;
+  margin-top: -5.5rem;
+  padding: 0 clamp(1.25rem, 5vw, 4rem) clamp(2.5rem, 6vh, 4.5rem);
+}
+
+/* Телефон горизонтально: картина низька, тому назва стоїть повністю під обличчями */
+@media (max-width: 939px) and (orientation: landscape) {
+  .hero-art {
+    height: 320px;
+  }
+
+  .hero-text {
+    margin-top: -1.5rem;
+  }
+}
+
+/* Широкі екрани: у тексту своя колонка, картина починається там, де він закінчується */
+@media (min-width: 940px) and (orientation: landscape) {
+  .hero {
+    --side: clamp(3rem, 5vw, 4rem);
+    --column: clamp(360px, 37vw, 560px);
+    display: grid;
+    align-items: center;
+    min-height: min(100svh, 940px);
+    padding-top: 4.9rem;
+  }
+
+  .hero-art {
+    position: absolute;
+    inset: 4.9rem 0 0 calc(var(--side) + var(--column) - 3.5rem);
+    height: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%), linear-gradient(0deg, transparent, #000 30%);
+    mask-image: linear-gradient(90deg, transparent, #000 26%), linear-gradient(0deg, transparent, #000 30%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .hero-art img {
+    object-position: 58% 0;
+  }
+
+  .hero-text {
+    width: var(--column);
+    max-width: none;
+    margin: 0 0 0 var(--side);
+    padding: 1.5rem 0 2rem;
+  }
+
+  .hero h1 {
+    font-size: min(calc(var(--column) / 4.15), 14svh);
+  }
 }
 
 h1 {
@@ -142,8 +186,8 @@ h1 {
 .tuning {
   display: block;
   width: 100%;
-  height: 56px;
-  margin: 0 0 0.75rem;
+  height: 36px;
+  margin: 0 0 0.5rem;
   color: var(--gold);
 }
 
@@ -151,11 +195,34 @@ h1 {
   font: 1.9rem/1.2 var(--display);
 }
 
-.lead {
-  max-width: 30ch;
-  margin: 1.4rem 0 2rem;
-  font-size: 1.3rem;
+.slogan {
+  margin: 0.15rem 0 0.8rem;
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.genre {
+  margin-top: 0.8rem;
+  color: var(--gold);
+  font-size: 1.15rem;
   line-height: 1.5;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 32ch;
+  margin: 0.8rem 0 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.format {
+  max-width: 46ch;
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .hero-actions {
@@ -219,15 +286,17 @@ main {
 
 .leads {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(1.25rem, 3vw, 2.5rem);
   margin-top: 2.5rem;
 }
 
 .leads img {
   width: 100%;
-  height: clamp(320px, 38vw, 480px);
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: top;
 }
 
 figcaption h3,
@@ -240,29 +309,28 @@ figcaption p,
   margin-top: 0.4rem;
 }
 
-/* Портрети зняті на однаковому тлі, тому стоять впритул, як на груповому фото */
 .team {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2rem 1.25rem;
   margin-top: clamp(3rem, 6vw, 5rem);
   list-style: none;
 }
 
 .team img {
   width: 100%;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: top;
 }
 
 .team p {
-  padding-right: 1.25rem;
   font-size: 1rem;
   line-height: 1.55;
 }
 
 .soon {
-  padding-block: clamp(4rem, 9vw, 7rem);
-  background: linear-gradient(var(--night), #0d1735);
+  padding-bottom: clamp(4rem, 10vw, 8rem);
 }
 
 .soon-inner {
@@ -322,11 +390,13 @@ figcaption p,
   display: grid;
   grid-template-columns: minmax(240px, 340px) 1fr;
   gap: clamp(2.5rem, 8vw, 7rem);
-  align-items: center;
+  align-items: start;
   padding-block: clamp(4rem, 10vw, 8rem);
 }
 
 .author-photo {
+  position: sticky;
+  top: 7rem;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -412,6 +482,72 @@ figcaption p,
 .course p {
   margin: 0.35rem 0 0.5rem;
   line-height: 1.5;
+}
+
+.prose .hero-actions {
+  margin-top: 2rem;
+}
+
+.reviews {
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+.reviews > figure {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.reviews img {
+  justify-self: start;
+  padding: 0.9rem;
+  border-radius: 1rem;
+  background: #26212d;
+}
+
+.reviews blockquote {
+  max-width: 38ch;
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.reviews-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem clamp(2rem, 5vw, 4rem);
+  margin-top: 3.5rem;
+}
+
+.reviews-text blockquote {
+  font-size: 1.15rem;
+}
+
+.reviews figcaption {
+  margin-top: 1rem;
+  color: var(--gold);
+}
+
+.bonus {
+  max-width: 34ch;
+  margin-bottom: 1.5rem;
+  color: var(--gold);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.after-book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 7vw, 6rem);
+  align-items: center;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.after-book .course {
+  margin-top: 0;
 }
 
 .purchase {
@@ -737,6 +873,10 @@ figcaption p,
   transition-delay: 0.72s, 0s;
 }
 
+.team li:nth-child(6) img {
+  transition-delay: 0.9s, 0s;
+}
+
 @media (hover: hover) {
   .team:hover img {
     filter: brightness(0.6);
@@ -747,24 +887,20 @@ figcaption p,
   }
 }
 
+@media (max-width: 1100px) {
+  .cover-sigil {
+    width: 150%;
+  }
+}
+
 @media (max-width: 900px) {
-  .leads {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .leads .mia {
-    grid-column: 1 / -1;
-  }
-
   .team {
-    grid-template-columns: repeat(5, 200px);
-    margin-inline: calc(-1 * clamp(1.25rem, 5vw, 4rem));
-    padding-inline: clamp(1.25rem, 5vw, 4rem);
-    overflow-x: auto;
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .purchase-inner,
-  .soon-inner {
+  .soon-inner,
+  .after-book {
     grid-template-columns: 1fr;
   }
 
@@ -774,43 +910,21 @@ figcaption p,
 }
 
 @media (max-width: 760px) {
-  .hero {
-    display: block;
-    min-height: 0;
-    padding-top: 4.4rem;
-  }
-
-  .hero-art {
-    position: static;
-    display: block;
-    width: 100%;
-    height: 50svh;
-    -webkit-mask-image: linear-gradient(0deg, transparent, #000 45%);
-    mask-image: linear-gradient(0deg, transparent, #000 45%);
-  }
-
-  .hero-art img {
-    object-position: 42% 50%;
-  }
-
-  .hero-text {
-    margin-top: -5.5rem;
-    padding-top: 0;
-  }
-
-  .tuning {
-    height: 40px;
-  }
-
   .film,
   .story,
-  .behind {
+  .behind,
+  .reviews > figure,
+  .reviews-text {
     grid-template-columns: 1fr;
   }
 
   .cover {
     width: min(250px, 66vw);
     margin-inline: auto;
+  }
+
+  .author-photo {
+    position: static;
   }
 
   .film-screen,
@@ -829,9 +943,17 @@ figcaption p,
     grid-template-columns: 1fr;
   }
 
-  .leads img {
-    height: auto;
-    aspect-ratio: 1;
+  .team {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* По двоє: Нейтан і Марк, Еві і Фелікс, Лео і Ліка */
+  .team li:first-child {
+    order: -2;
+  }
+
+  .team li:last-child {
+    order: -1;
   }
 }
 
