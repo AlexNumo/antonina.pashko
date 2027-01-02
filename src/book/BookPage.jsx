@@ -13,7 +13,7 @@ import Film from './Film';
 import TunedTitle from './TunedTitle';
 import TuningLine from './TuningLine';
 import useReveal from './useReveal';
-import portrait from '../assets/antonina-portrait.jpeg';
+import portrait from '../assets/antonina-portrait.webp';
 import dance from './images/dance.webp';
 import danceSmall from './images/dance-small.webp';
 import mia from './images/mia.webp';

@@ -400,6 +400,7 @@ figcaption p,
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: 30% center;
 }
 
 .film {

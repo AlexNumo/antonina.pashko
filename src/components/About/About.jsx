@@ -1,4 +1,4 @@
-import portrait from '../../assets/antonina-portrait.jpeg';
+import portrait from '../../assets/antonina-portrait.webp';
 import styles from './About.module.css';
 
 export default function About() {
